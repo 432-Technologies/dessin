@@ -83,7 +83,7 @@ impl<S: Shapable, Message, Renderer: iced_core::Renderer + geometry::Renderer>
 		_style: &iced_core::renderer::Style,
 		layout: iced_core::Layout,
 		_cursor: iced_core::mouse::Cursor,
-		_viewport: &iced_core::Rectangle,
+		viewport: &iced_core::Rectangle,
 	) {
 		self.dessin.map(theme, |shape| {
 			let bounds = layout.bounds();
@@ -102,7 +102,7 @@ impl<S: Shapable, Message, Renderer: iced_core::Renderer + geometry::Renderer>
 				bounds.height / bb.height()
 			};
 
-			renderer.with_layer(bounds, |renderer| {
+			renderer.with_layer(*viewport, |renderer| {
 				renderer.with_translation(iced_core::Vector::new(bounds.x, bounds.y), |renderer| {
 					let mut exporter = exporter::FrameWriter {
 						frame: iced_widget::canvas::Frame::new(renderer, bounds.size()),

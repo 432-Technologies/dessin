@@ -143,7 +143,7 @@ impl<Renderer: geometry::Renderer> Exporter for FrameWriter<Renderer> {
 	}
 
 	fn export_text(&mut self, text: TextPosition, style: StylePosition) -> Result<(), Self::Error> {
-		let color = match style.fill {
+		let color: iced_core::Color = match style.fill {
 			Some(Fill::Solid { color }) => iced_core::Color {
 				r: color.red,
 				g: color.green,
